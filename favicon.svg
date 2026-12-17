@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LalaTiers">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#151e2e" stroke="#6366F1" stroke-width="3"/>
+  <path d="M32 14c7 0 12 2 12 2v8c0 8-5 13-12 15-7-2-12-7-12-15v-8s5-2 12-2z" fill="#EAB308"/>
+  <path d="M28 40h8l1.5 6h-11z" fill="#EAB308"/>
+  <rect x="24" y="46" width="16" height="5" rx="2" fill="#FACC15"/>
+  <path d="M27 20h10M27 25h10M27 30h7" stroke="#151e2e" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "name": "lalatiers-platform",
+  "version": "5.0.0",
+  "private": true,
+  "description": "LalaTiers — competitive Minecraft PvP tier-ranking platform (Vercel serverless functions + Neon Postgres)",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed:dev": "node scripts/seed-dev.js",
+    "create-owner": "node scripts/create-owner.js",
+    "migrate-data": "node scripts/migrate-sqlite.js",
+    "backup": "node scripts/backup.js backup",
+    "restore": "node scripts/backup.js restore",
+    "migrate": "node -e \"import('./server/db.js').then(m => m.open()).then(() => { console.log('[db] connected, migrations applied'); process.exit(0); })\"",
+    "import-legacy": "node scripts/import-legacy.js",
+    "test": "node --test tests/unit.test.js tests/integration.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

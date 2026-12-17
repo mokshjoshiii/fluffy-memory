@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Classic Pot PvP">
+<title>Classic Pot PvP</title>
+<defs><linearGradient id="bg-pot" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3a200e"/><stop offset="1" stop-color="#1f1208"/></linearGradient></defs>
+<rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg-pot)" stroke="#3d4a63" stroke-width="2"/>
+
+<g>
+<path d="M26 12h12v5l-2 3v5l8 10a10 10 0 0 1-8 16h-8a10 10 0 0 1-8-16l8-10v-5l-2-3z" fill="#33200f" stroke="#c07a30" stroke-width="2"/>
+<path d="M24 36l6-8h4l6 8a7.5 7.5 0 0 1-6 12h-4a7.5 7.5 0 0 1-6-12z" fill="#F97316"/>
+<path d="M28 12h8v5h-8z" fill="#5e3a17" stroke="#c07a30" stroke-width="1.6"/>
+<circle cx="29" cy="40" r="1.7" fill="#ffd7a8"/><circle cx="34" cy="43" r="1.2" fill="#ffd7a8"/>
+</g>
+</svg>

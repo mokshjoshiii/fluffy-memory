@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LalaTiers — Tester Workspace</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="LalaTiers tester workspace — authentication required.">
+<meta name="theme-color" content="#5865F2">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+
+/* ============================================================
+   LalaTiers — pixel-replica design system
+   Tokens captured from the production site (Tailwind v4 slate/indigo theme)
+   body #090d16 · nav #0f172a · cards #151e2e/#1e293b · accent indigo-500
+   display font: Outfit/Montserrat · UI font: Plus Jakarta Sans · mono: JetBrains Mono
+   ============================================================ */
+:root{
+  --bg:#090d16; --nav:#0f172a; --card:#151e2e; --card2:#1e293b; --card3:#2d3a4f;
+  --border:#1e293b; --border2:#334155; --border3:#26334a;
+  --text:#FFFFFF; --muted:#94A3B8; --dim:#64748B;
+  --accent:#6366F1; --accent-h:#4F46E5; --accent-soft:rgba(99,102,241,.12);
+  --gold:#EAB308; --gold-bright:#FACC15;
+  --t1:#EAB308; --t2:#F97316; --t3:#EF4444; --t4:#A855F7; --t5:#3B82F6; --t6:#22C55E;
+  --green:#22C55E; --red:#EF4444; --zinc:#71717A;
+  --r:12px; --r-sm:10px;
+  --font-sans:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;
+  --font-display:'Outfit','Montserrat',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --glow:0 0 0 1px rgba(99,102,241,.35),0 0 20px rgba(99,102,241,.18);
+  --nav-h:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizespeed;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(99,102,241,.4)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#26334a;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+.hide-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.hide-scrollbar::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{max-width:100%}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px}
+.display{font-family:var(--font-display)}
+.mono{font-family:var(--font-mono)}
+/* ---------- floating particles backdrop ---------- */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#particles i{position:absolute;bottom:-10px;border-radius:50%;background:#94A3B8;opacity:.12;animation:pFloat linear infinite}
+@keyframes pFloat{0%{transform:translateY(0)}100%{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){#particles i{display:none}}
+/* ---------- layout ---------- */
+#app{position:relative;z-index:1;min-height:100vh;padding-top:var(--nav-h)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.wrap-wide{max-width:1280px;margin:0 auto;padding:0 20px}
+.section{padding:28px 0}
+.g{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g23{grid-template-columns:2fr 1fr}
+.gauto{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.flex{display:flex;align-items:center;gap:10px}
+.flex-b{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.flex-w{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.mt1{margin-top:8px}.mt2{margin-top:16px}.mt3{margin-top:24px}.mt4{margin-top:36px}
+.mb1{margin-bottom:8px}.mb2{margin-bottom:16px}
+.dim{color:var(--dim)} .muted{color:var(--muted)}
+.small{font-size:12.5px} .xs{font-size:11px}
+.b{font-weight:700} .right{text-align:right} .center{text-align:center}
+.nowrap{white-space:nowrap}
+.pos{color:var(--green)} .neg{color:var(--red)}
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;
+  background:var(--nav);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 20px;width:100%;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex:none}
+.logo img{width:42px;height:42px;border-radius:11px;display:block}
+.wordmark{font-family:var(--font-display);font-weight:900;font-size:24px;color:#fff;letter-spacing:-.01em}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-search{position:relative}
+.nav-search input{width:300px;height:48px;border-radius:12px;background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.5);
+  color:rgb(236,240,248);padding:0 14px 0 40px;font-size:14px;outline:none;transition:.2s}
+.nav-search input::placeholder{color:var(--dim)}
+.nav-search input:focus{border-color:rgba(234,179,8,.5);box-shadow:0 0 0 1px rgba(234,179,8,.5)}
+.nav-search .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;
+  background:rgba(30,41,59,.8);border:1px solid var(--border2);color:#fff;font-weight:700;font-size:14px;transition:.15s;white-space:nowrap}
+.nav-btn:hover{background:var(--card3)}
+.nav-btn.active{background:var(--accent-h);border-color:rgba(129,140,248,.6);box-shadow:0 0 18px rgba(99,102,241,.35)}
+.nav-btn .dot{position:relative}
+.nav-btn .dot[data-n]:after{content:attr(data-n);position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;font-size:9.5px;font-weight:800;min-width:16px;height:16px;border-radius:9px;display:grid;place-items:center;padding:0 3px}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--border2);background:rgba(30,41,59,.8);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none;transition:.15s}
+.icon-btn:hover{color:#fff;background:var(--card3)}
+.burger{display:none}
+.drawer{position:fixed;inset:var(--nav-h) 0 0 0;z-index:99;background:rgba(9,13,22,.98);display:none;flex-direction:column;padding:18px 20px;gap:4px;overflow:auto}
+.drawer.open{display:flex}
+.drawer a,.drawer button{color:var(--text);font-weight:700;font-size:15px;padding:12px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0}
+.drawer a:hover,.drawer button:hover{background:rgba(30,41,59,.8)}
+/* ---------- gamemode tab strip ---------- */
+.gm-strip{display:flex;gap:1px;padding:4px;background:var(--nav);border:1px solid rgba(30,41,59,.9);border-radius:14px;overflow-x:auto;margin:22px 0 18px}
+.gm-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:118px;padding:10px 12px 12px;border-radius:11px;background:none;border:0;flex:none}
+.gm-tab:hover{background:rgba(30,41,59,.5)}
+.gm-tab.on{background:rgba(30,41,59,.8)}
+.gm-tab .gi{width:28px;height:28px;display:grid;place-items:center;transition:.2s}
+.gm-tab .gi img{width:28px;height:28px;object-fit:contain;filter:grayscale(.55) brightness(.75);transition:.2s}
+.gm-tab:hover .gi img{filter:grayscale(.2) brightness(.95)}
+.gm-tab.on .gi img{filter:none}
+.gm-tab.on .gi{transform:scale(1.1)}
+.gm-tab.gm-overall .gi svg{color:var(--dim);width:28px;height:28px}
+.gm-tab.gm-overall.on .gi svg{color:var(--gold);filter:drop-shadow(0 0 10px rgba(234,179,8,.4))}
+.gm-tab .gl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;color:var(--dim);transition:.15s}
+.gm-tab:hover .gl{color:var(--muted)}
+.gm-tab.on .gl{color:#fff}
+.gm-underline{position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold);border-radius:99px 99px 0 0;box-shadow:0 -2px 10px rgba(234,179,8,.5)}
+
+
+/* ---------- leaderboard ---------- */
+.lb-head{display:flex;align-items:center;gap:0;padding:0 22px;margin-bottom:14px}
+.lb-head .h{font-size:11px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.2em}
+.lb-body{display:flex;flex-direction:column;gap:10px}
+.lb-row{position:relative;display:flex;align-items:center;gap:0;background:rgba(21,30,46,.6);border:1px solid rgba(30,41,59,.4);border-radius:12px;padding:10px 18px 10px 0;transition:border-color .2s, background .2s}
+.lb-row:hover{border-color:rgba(51,65,85,.9);background:rgba(21,30,46,.85)}
+.lb-rank{width:88px;flex:none;display:grid;place-items:center;align-self:stretch}
+.rank-chip{width:64px;height:56px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,75% 100%,0 100%)}
+.rank-chip.r1{background:linear-gradient(135deg,#facc15,#eab308)}
+.rank-chip.r2{background:linear-gradient(135deg,#94a3b8,#475569)}
+.rank-chip.r3{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.rank-chip .n{font-family:var(--font-display);font-weight:900;font-style:italic;font-size:22px;color:#fff}
+.rank-plain{font-family:var(--font-display);font-weight:900;font-style:italic;font-size:22px;color:var(--dim)}
+.rank-plain.r2{color:#cbd5e1}.rank-plain.r3{color:#b45309}
+.lb-main{flex:1;display:flex;align-items:center;gap:14px;min-width:0}
+.mc-head{border-radius:10px;overflow:hidden;background:var(--nav);border:1px solid var(--border);flex:none;transition:.25s;position:relative}
+.mc-head img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.lb-row:hover .mc-head{border-color:rgba(99,102,241,.4);box-shadow:0 0 20px rgba(99,102,241,.25)}
+.mc-head .ht1-ring{position:absolute;inset:-3px;border-radius:12px;border:2px solid rgba(234,179,8,.5);animation:pulseRing 2s infinite}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:.4}}
+.p-name{font-weight:700;font-size:19px;color:#fff;letter-spacing:-.01em;line-height:1.2;transition:.15s}
+.lb-row:hover .p-name{color:var(--gold-bright)}
+.p-sub{margin-top:3px}
+.p-dsc{font-size:11.5px;color:var(--dim);font-family:var(--font-mono)}
+.title-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid;width:fit-content}
+.title-badge .pts{color:var(--dim);font-weight:600}
+.tb-yellow{background:rgba(234,179,8,.1);border-color:rgba(234,179,8,.2);color:#facc15}
+.tb-amber{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.2);color:#fbbf24}
+.tb-rose{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.2);color:#fb7185}
+.tb-purple{background:rgba(192,132,252,.1);border-color:rgba(192,132,252,.2);color:#c084fc}
+.tb-indigo{background:rgba(129,140,248,.1);border-color:rgba(129,140,248,.2);color:#818cf8}
+.tb-blue{background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.2);color:#60a5fa}
+.tb-slate{background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.2);color:#94a3b8}
+.lb-region{width:110px;flex:none;display:grid;place-items:center}
+.region-chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+.region-chip.green{background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)}
+.region-chip.red{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.lb-tiers{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;min-width:220px}
+.tcell{display:flex;flex-direction:column;align-items:center;gap:3px;width:44px}
+.tier-circle{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid;display:grid;place-items:center;transition:.2s}
+.tier-circle img{width:17px;height:17px;object-fit:contain}
+.tcell:hover .tier-circle{transform:scale(1.1)}
+.tc-1{border-color:rgba(234,179,8,.6);background:rgba(234,179,8,.12)}
+.tc-2{border-color:rgba(249,115,22,.6);background:rgba(249,115,22,.12)}
+.tc-3{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.12)}
+.tc-4{border-color:rgba(168,85,247,.6);background:rgba(168,85,247,.12)}
+.tc-5{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.12)}
+.tc-6{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.12)}
+.tc-0{border-color:rgba(113,113,122,.5);background:rgba(113,113,122,.12)}
+.tc-1.pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(234,179,8,.5);animation:pulseRing 2s infinite}
+.tier-lbl{font-size:9px;font-weight:900;letter-spacing:-.03em;font-family:var(--font-sans)}
+.tl-1{color:var(--t1)}.tl-2{color:var(--t2)}.tl-3{color:var(--t3)}.tl-4{color:var(--t4)}.tl-5{color:var(--t5)}.tl-6{color:var(--t6)}.tl-0{color:var(--zinc)}
+.tl-low{opacity:.8}
+/* tier pills (dashboards / latest) */
+.tpill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;font-family:var(--font-sans);border:1px solid}
+.tp-1{background:rgba(234,179,8,.2);color:#facc15;border-color:rgba(234,179,8,.25)}
+.tp-2{background:rgba(249,115,22,.2);color:#fb923c;border-color:rgba(249,115,22,.25)}
+.tp-3{background:rgba(239,68,68,.2);color:#f87171;border-color:rgba(239,68,68,.25)}
+.tp-4{background:rgba(168,85,247,.2);color:#c084fc;border-color:rgba(168,85,247,.25)}
+.tp-5{background:rgba(59,130,246,.2);color:#60a5fa;border-color:rgba(59,130,246,.25)}
+.tp-6{background:rgba(34,197,94,.2);color:#4ade80;border-color:rgba(34,197,94,.25)}
+.tp-0{background:rgba(113,113,122,.2);color:#a1a1aa;border-color:rgba(113,113,122,.25)}
+.gm-ico-sm{width:15px;height:15px;object-fit:contain;flex:none}
+/* ---------- latest feed ---------- */
+.latest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.latest-card{background:rgba(21,30,46,.6);border:1px solid rgba(30,41,59,.4);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:.2s}
+.latest-card:hover{border-color:rgba(51,65,85,.9)}
+.latest-top{display:flex;align-items:center;gap:12px}
+.latest-name{font-family:var(--font-display);font-weight:800;font-size:19px;color:#fff}
+.dsc-chip{display:inline-block;background:var(--card2);border:1px solid rgba(51,65,85,.6);color:var(--muted);font-size:11px;padding:2px 8px;border-radius:6px;font-family:var(--font-mono)}
+.latest-date{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.latest-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.latest-panel{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(15,23,42,.8);padding:12px 14px;border-radius:10px;border:1px solid rgba(30,41,59,.5);margin-top:auto}
+.rk-lbl{font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.rk-val{font-size:14px;font-weight:700;margin-top:2px}
+.rk-arrow{color:#475569;flex:none}
+/* ---------- modal (segmented) ---------- */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(2,6,15,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fIn .18s}
+.modal{background:var(--nav);border:1px solid var(--border2);border-radius:18px;width:100%;max-width:560px;max-height:88vh;overflow:auto;box-shadow:var(--shadow);animation:mIn .22s cubic-bezier(.2,.9,.3,1.15)}
+.modal.wide{max-width:780px}
+.seg{display:flex;gap:4px;background:rgba(30,41,59,.6);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);background:none;border:0;transition:.15s}
+.seg button.on{background:var(--card3);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.modal-h{padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-b{padding:16px 22px}
+.modal-f{padding:0 22px 20px;display:flex;justify-content:flex-end;gap:10px}
+.title-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0}
+.title-row .gem{flex:none;margin-top:2px}
+.title-row .tn{font-weight:800;font-size:16px}
+.title-row .td{font-size:13.5px;color:var(--muted)}
+.points-row{background:rgba(30,41,59,.3);border:1px solid rgba(30,41,59,.5);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.points-row .pt{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}
+.points-cols{display:flex;gap:14px;margin-top:10px}
+.points-cols>div{flex:1;background:rgba(15,23,42,.8);border:1px solid rgba(30,41,59,.5);border-radius:10px;padding:10px 14px;text-align:center}
+.points-cols .pk{font-size:9.5px;font-weight:700;color:var(--dim);letter-spacing:.08em}
+.points-cols .pv{font-family:var(--font-display);font-weight:900;font-size:24px;margin-top:2px}
+/* ---------- generic cards / buttons (dashboards) ---------- */
+.card{background:var(--card);border:1px solid rgba(30,41,59,.5);border-radius:14px;padding:18px}
+.card.pad0{padding:0;overflow:hidden}
+.card.hover{transition:.18s}
+.card.hover:hover{border-color:rgba(99,102,241,.45);box-shadow:var(--glow)}
+.card.card-glow{border-color:rgba(99,102,241,.45);box-shadow:var(--glow)}
+.card-h{padding:14px 18px;border-bottom:1px solid rgba(30,41,59,.5);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-h h3{font-size:15px;font-weight:700}
+.card-f{padding:12px 18px;border-top:1px solid rgba(30,41,59,.5);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.stat{background:var(--card);border:1px solid rgba(30,41,59,.5);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.stat .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:#818cf8}
+.stat .ic.sky{background:rgba(59,130,246,.12);color:#60a5fa}
+.stat .ic.ok{background:rgba(34,197,94,.12);color:#4ade80}
+.stat .ic.gold{background:rgba(234,179,8,.12);color:var(--gold)}
+.stat .ic.bad{background:rgba(239,68,68,.12);color:#f87171}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:23px;line-height:1.1}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13.5px;border-radius:11px;padding:9px 16px;border:1px solid transparent;transition:.15s;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-h);box-shadow:0 6px 22px rgba(99,102,241,.35)}
+.btn-sky{background:rgba(30,41,59,.8);border-color:var(--border2);color:#fff}
+.btn-sky:hover{background:var(--card3)}
+.btn-g{background:rgba(30,41,59,.6);border-color:var(--border2);color:#e2e8f0}
+.btn-g:hover{background:var(--card3);border-color:#3e4d63}
+.btn-ok{background:#16a34a;color:#fff}
+.btn-ok:hover{filter:brightness(1.1)}
+.btn-bad{background:var(--red);color:#fff}
+.btn-bad:hover{filter:brightness(1.1)}
+.btn-warn{background:rgba(234,179,8,.15);border-color:rgba(234,179,8,.4);color:var(--gold)}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:10px}
+.btn-xs{padding:3px 9px;font-size:11.5px;border-radius:8px}
+.btn-lg{padding:12px 22px;font-size:15px;border-radius:13px}
+.btn-block{width:100%}
+/* ---------- forms ---------- */
+.label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px 2px}
+.label .req{color:var(--red)}
+.input,.select,.textarea{width:100%;background:rgba(15,23,42,.8);border:1px solid rgba(51,65,85,.6);border-radius:11px;color:var(--text);padding:10px 13px;font-size:14px;outline:none;transition:.15s}
+.input:focus,.select:focus,.textarea:focus{border-color:rgba(234,179,8,.5);box-shadow:0 0 0 1px rgba(234,179,8,.5)}
+.input::placeholder,.textarea::placeholder{color:var(--dim)}
+.textarea{min-height:90px;resize:vertical}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.field{margin-bottom:14px}
+.hint{font-size:11.5px;color:var(--dim);margin-top:4px}
+.switch{position:relative;width:38px;height:22px;flex:none;cursor:pointer;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .sl{position:absolute;inset:0;background:var(--card3);border:1px solid var(--border2);border-radius:20px;transition:.2s}
+.switch .sl::after{content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked + .sl{background:var(--accent);border-color:var(--accent)}
+.switch input:checked + .sl::after{left:19px;background:#fff}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(30,41,59,.5)}
+.switch-row:last-child{border-bottom:0}
+.switch-row .t{font-weight:600;font-size:13.5px}
+.switch-row .d{font-size:12px;color:var(--dim)}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.score-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(30,41,59,.5)}
+.score-row:last-child{border-bottom:0}
+.score-row .nm{width:170px;font-weight:600;font-size:13px;flex:none}
+.score-row .wt{font-size:10.5px;color:var(--dim);font-family:var(--font-mono)}
+.score-row .sv{width:34px;text-align:right;font-family:var(--font-mono);font-weight:800;font-size:14px;flex:none}
+.note-conf{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#fcd34d}
+/* ---------- tables (dashboards) ---------- */
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:700;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border2);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid rgba(30,41,59,.5);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:rgba(99,102,241,.05)}
+.tbl tbody tr.click{cursor:pointer}
+.tbl .num{font-family:var(--font-mono);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(30,41,59,.7);border:1px solid var(--border2);color:var(--muted)}
+.chip.ok{background:rgba(34,197,94,.1);color:#4ade80;border-color:rgba(34,197,94,.25)}
+.chip.bad{background:rgba(239,68,68,.1);color:#f87171;border-color:rgba(239,68,68,.25)}
+.chip.warn{background:rgba(234,179,8,.1);color:var(--gold);border-color:rgba(234,179,8,.25)}
+.chip.vio{background:var(--accent-soft);color:#818cf8;border-color:rgba(99,102,241,.35)}
+.chip.sky{background:rgba(59,130,246,.1);color:#60a5fa;border-color:rgba(59,130,246,.3)}
+.chip.gold{background:rgba(234,179,8,.1);color:var(--gold);border-color:rgba(234,179,8,.3)}
+.mv{font-family:var(--font-mono);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:2px}
+/* ---------- tabs / pager / misc ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(30,41,59,.5);overflow-x:auto}
+.tab{padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--muted);border:0;border-bottom:2px solid transparent;white-space:nowrap;background:none}
+.tab:hover{color:var(--text)}
+.tab.on{color:#818cf8;border-bottom-color:#818cf8}
+.skel{background:linear-gradient(90deg,rgba(30,41,59,.5),rgba(45,58,79,.7),rgba(30,41,59,.5));background-size:200% 100%;border-radius:12px;animation:shimmer 1.3s infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty .e-ic{color:var(--dim);margin-bottom:10px}
+.empty h4{color:var(--text);margin-bottom:4px}
+.pager{display:flex;align-items:center;gap:6px;justify-content:center;padding:14px}
+.pager button{min-width:34px;height:34px;border-radius:9px;border:1px solid var(--border2);background:rgba(30,41,59,.6);color:var(--muted);font-family:var(--font-mono);font-weight:700;cursor:pointer;font-size:12.5px}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pg-info{font-size:12px;color:var(--dim);font-family:var(--font-mono);margin:0 8px}
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--border2);border-radius:2px}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item::before{content:'';position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--card3);border:2px solid #818cf8}
+.tl-item.up::before{border-color:var(--green)} .tl-item.dn::before{border-color:var(--red)} .tl-item.gd::before{border-color:var(--gold)}
+.ach{display:flex;gap:12px;align-items:center;background:rgba(30,41,59,.5);border:1px solid rgba(30,41,59,.5);border-radius:12px;padding:12px 14px}
+.ach .a-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:#818cf8}
+.ach.locked{opacity:.45;filter:grayscale(.6)}
+.bar-wrap{height:8px;border-radius:6px;background:var(--card3);overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--accent);transition:width .4s}
+.qcard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid rgba(30,41,59,.5);border-radius:12px;padding:13px 15px}
+.qcard .q-pos{font-family:var(--font-display);font-weight:800;font-size:19px;color:#818cf8;width:36px;text-align:center;flex:none}
+.chart-box{background:var(--card);border:1px solid rgba(30,41,59,.5);border-radius:14px;padding:16px}
+.chart-box canvas{width:100%;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px}
+.legend .lg{display:flex;align-items:center;gap:6px}
+.legend .sw{width:10px;height:10px;border-radius:3px}
+.permission-cell{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;border:0}
+.perm-on{background:rgba(34,197,94,.15);color:#4ade80}
+.perm-off{background:var(--card3);color:var(--dim)}
+.st-ico{display:inline-flex;vertical-align:-3px;margin-right:6px;color:#818cf8;flex:none}
+.st-ico.sky{color:#60a5fa} .st-ico.gold{color:var(--gold)} .st-ico.ok{color:var(--green)} .st-ico.bad{color:var(--red)}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
+  background:var(--card3);border:1px solid var(--border2);color:var(--text);font-size:11px;font-weight:600;
+  padding:5px 10px;border-radius:7px;white-space:nowrap;z-index:150;box-shadow:var(--shadow);pointer-events:none}
+@media (hover:none){[data-tip]:hover::after{display:none}}
+#toasts{position:fixed;bottom:18px;right:18px;z-index:300;display:flex;flex-direction:column;gap:9px;max-width:min(92vw,380px)}
+.toast{background:var(--card2);border:1px solid var(--border2);border-left:3px solid #818cf8;border-radius:11px;padding:11px 14px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start;animation:tIn .28s cubic-bezier(.2,.9,.3,1.2)}
+.toast.ok{border-left-color:var(--green)} .toast.ok .t-ic{color:var(--green)}
+.toast.bad{border-left-color:var(--red)} .toast.bad .t-ic{color:var(--red)}
+.toast.warn{border-left-color:var(--gold)} .toast.warn .t-ic{color:var(--gold)}
+.toast .t-ic{color:#818cf8;flex:none;margin-top:1px}
+.toast.out{animation:tOut .25s forwards}
+@keyframes tIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateX(30px)}}
+@keyframes fIn{from{opacity:0}} @keyframes mIn{from{opacity:0;transform:scale(.94) translateY(14px)}}
+.pal-in{width:100%;border:0;outline:none;background:transparent;color:var(--text);font-size:16px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.pal-list{max-height:380px;overflow:auto;padding:8px}
+.pal-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.pal-item .pi-t{color:var(--text);font-weight:700;font-size:14px}
+.pal-item .pi-s{font-size:11.5px;color:var(--dim)}
+.pal-item.sel{background:var(--accent-soft)}
+.pal-foot{padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:14px;font-size:11px;color:var(--dim)}
+.kbd{font-family:var(--font-mono);font-size:10.5px;background:var(--card3);border:1px solid var(--border2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--muted)}
+.maint{min-height:70vh;display:grid;place-items:center;text-align:center}
+.fade-up{animation:fUp .4s ease backwards}
+@keyframes fUp{from{opacity:0;transform:translateY(14px)}}
+.cmp-win{box-shadow:0 0 0 1px rgba(34,197,94,.5)!important}
+/* ---------- utility classes still used by dashboards ---------- */
+.ovl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#818cf8}
+.avatar{border-radius:9px;flex:none;display:block}
+.avatar.ring{box-shadow:0 0 0 2px var(--bg),0 0 0 4px rgba(99,102,241,.6)}
+.search-pop{position:absolute;top:54px;right:0;width:340px;max-height:420px;overflow:auto;background:var(--nav);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--shadow);z-index:150;padding:6px}
+.search-pop .sp-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text)}
+.search-pop .sp-item:hover{background:rgba(30,41,59,.8)}
+.hide{display:none!important}
+.pos{color:var(--green)}
+.rank-chip.r2{background:linear-gradient(135deg,#94a3b8,#475569)}
+.rank-plain{color:var(--dim)}
+/* ---------- footer ---------- */
+.footer{border-top:1px solid rgba(30,41,59,.5);padding:36px 0 42px;margin-top:44px;text-align:center}
+.footer .cr{font-size:14px;color:var(--dim)}
+.footer .cr a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.footer .cta{display:inline-flex;margin-top:18px;padding:12px 26px;border-radius:999px;background:rgba(30,41,59,.7);border:1px solid rgba(51,65,85,.6);color:#cbd5e1;font-size:14px;font-weight:600}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .g23{grid-template-columns:1fr}
+  .nav-search input{width:180px}
+  .lb-tiers{min-width:150px}
+}
+@media (max-width:760px){
+  .nav-btn span.lbl,.nav-search{display:none}
+  .burger{display:inline-flex}
+  .g2,.g3{grid-template-columns:1fr}
+  .latest-grid{grid-template-columns:1fr}
+  .lb-row{flex-wrap:wrap;gap:10px;padding:10px 12px}
+  .lb-rank{width:56px}
+  .rank-chip{width:52px;height:46px}
+  .lb-main{flex:1 1 100%}
+  .lb-region{width:auto;margin-left:52px}
+  .lb-tiers{width:100%;justify-content:flex-start;margin-left:52px}
+  .wrap{padding:0 14px}
+  #toasts{left:14px;right:14px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- panel shell (admin & tester dashboards) ---------- */
+.adm{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
+.adm-side{position:sticky;top:calc(var(--nav-h) + 18px);display:flex;flex-direction:column;gap:5px;padding:14px;background:linear-gradient(180deg,rgba(30,41,59,.55),rgba(21,30,46,.75));border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(8px)}
+.adm-brand{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.adm-brand b{font-size:14.5px;letter-spacing:-.01em}
+.adm-brand .xs{display:block}
+.adm-nav{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:none;color:var(--muted);font-weight:600;font-size:13.5px;text-align:left;cursor:pointer;transition:all .15s}
+.adm-nav svg{flex:none}
+.adm-nav:hover{background:var(--card2);color:var(--text)}
+.adm-nav.on{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-color:var(--border);color:var(--text)}
+.adm-nav.on svg{color:#818cf8}
+.adm-nav .n{margin-left:auto;font-size:10.5px;font-weight:800;background:var(--card3);border-radius:99px;padding:2px 7px;color:var(--text)}
+.adm-spacer{flex:1}
+.adm-me{border-top:1px solid var(--border);padding-top:10px;margin-top:8px;display:flex;align-items:center;gap:9px}
+.adm-me b{font-size:12.5px;display:block;line-height:1.2}
+.adm-me .xs{display:block}
+.adm-main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.adm-hero{background:linear-gradient(120deg,rgba(99,102,241,.14),rgba(139,92,246,.05) 45%,transparent);border:1px solid var(--border);border-radius:16px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.adm-hero h1{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0}
+.adm-hero .sub{color:var(--muted);font-size:13px;margin-top:3px;max-width:560px}
+.adm-kicker{font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#818cf8;margin-bottom:6px}
+@media(max-width:920px){.adm{grid-template-columns:1fr}.adm-side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}.adm-brand{border:none;margin:0;padding:4px 8px 4px 0}.adm-spacer,.adm-me{display:none}.adm-nav{width:auto;padding:8px 11px}}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:920px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+
+/* ============================================================
+   v4.0 additions — app shell, icon registry, search popup, gems
+   ============================================================ */
+#app{position:relative;z-index:1;min-height:100vh;padding-top:var(--nav-h)}
+.gm-ico{object-fit:contain;flex:none;display:inline-block}
+.tier-circle .gm-ico{width:17px;height:17px}
+.sp-note{padding:8px 12px;display:flex;align-items:center;gap:6px;color:var(--dim)}
+.sp-item.sel{background:var(--accent-soft)}
+.gem{font-style:normal}
+#nav-search:placeholder-shown{font-family:var(--font-sans)}
+.lb-main a.flex{min-width:0}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div id="particles" aria-hidden="true"></div>
+<header id="nav-root"></header>
+<div id="app"></div>
+<div id="overlays">
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+</div>
+<script>
+/* LalaTiers tester page — generated single-file page (was: SPA hash routes /tester*). */
+
+/* LalaTiers — shared action registry (avoids circular imports between page modules).
+   ACTIONS: click handlers · SUBMITS: form submit handlers · CHANGES: change handlers
+   PAGERS: pagination targets (page-name → route fn is handled in main.js) */
+const ACTIONS = {};
+const SUBMITS = {};
+const CHANGES = {};
+const PAGES = {}; // route name → render fn, registered by page modules
+
+
+/* LalaTiers — client API layer + global state. */
+
+const S = {
+  user: null, roles: [], perms: new Set(), csrf: null,
+  meta: null, ready: false,
+};
+
+function has(perm) { return S.perms.has(perm); }
+function topRole() { return S.roles.length ? S.roles[0].id : null; }
+function isStaff() { return !!S.user; }
+
+/**
+ * Fetch a JSON API endpoint. Mutations carry the CSRF token automatically.
+ * @returns {Promise<{data:any, meta:any}>}
+ */
+async function api(path, { method = 'GET', body, silent = false, signal } = {}) {
+  const opts = { method, headers: {}, signal };
+  if (body !== undefined) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+    if (S.csrf) opts.headers['X-CSRF-Token'] = S.csrf;
+  }
+  let res;
+  try {
+    res = await fetch(path, opts);
+  } catch (e) {
+    if (!silent) toast('Network error — is the server running?', 'bad');
+    throw Object.assign(new Error('Network error'), { status: 0 });
+  }
+  let json = null;
+  try { json = await res.json(); } catch { /* non-JSON */ }
+  if (!res.ok) {
+    const err = new Error(json?.error || `Request failed (${res.status})`);
+    err.status = res.status;
+    err.issues = json?.issues;
+    if (!silent) toast(escText(err.message), err.status === 403 ? 'warn' : 'bad');
+    throw err;
+  }
+  return json ?? { data: null };
+}
+
+function escText(s) { return String(s ?? '').replace(/[<>&]/g, ''); }
+
+/** Refresh auth state (used after login/logout and on boot). */
+async function refreshMe() {
+  try {
+    const { data } = await api('/api/v1/auth/me', { silent: true });
+    S.user = data.user; S.roles = data.roles; S.perms = new Set(data.perms); S.csrf = data.csrf;
+  } catch {
+    S.user = null; S.roles = []; S.perms = new Set(); S.csrf = null;
+  }
+}
+
+async function loadMeta() {
+  const { data } = await api('/api/v1/meta', { silent: true });
+  S.meta = data;
+}
+
+
+/* LalaTiers — UI kit: escaping, lucide-style icons, badges, avatars, overlays,
+   charts (ported verbatim from the original canvas implementations). */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const escA = (s) => String(s ?? '').replace(/"/g, '&quot;');
+const fmtN = (n) => Number(n ?? 0).toLocaleString('en-US');
+const fmtDate = (ts) => ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+const fmtDT = (ts) => ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' + new Date(ts).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—';
+function ago(ts) {
+  if (!ts) return '—';
+  const s = (Date.now() - ts) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  const d = Math.floor(s / 86400);
+  if (d < 30) return `${d}d ago`;
+  if (d < 365) return `${Math.floor(d / 30)}mo ago`;
+  return `${Math.floor(d / 365)}y ago`;
+}
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ---------- lucide-style stroke icons ---------- */
+const _P = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z',
+  trophy: 'M8 21h8M12 17v4M7 4h10v4.5a5 5 0 0 1-10 0zM7 6H4.5A2.5 2.5 0 0 0 7 10.5M17 6h2.5A2.5 2.5 0 0 1 17 10.5',
+  swords: 'M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  users: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2',
+  search: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.35-4.35',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
+  settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+  shield: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+  shieldCheck: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+  crown: 'm2.5 6 4.4 12.5h10.2L21.5 6l-6.4 5.5L12 4.5l-3.1 7z M5 21.5h14',
+  zap: 'M13 2 3 14h7l-1 8 10-12h-7l1-8z',
+  globe: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
+  check: 'M20 6 9 17l-5-5',
+  circleCheck: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 12.2l2.4 2.4 4.8-4.8',
+  x: 'M18 6 6 18M6 6l12 12',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  pencil: 'M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z',
+  trash: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  eyeOff: 'M2 12s3.5-7 10-7c2.1 0 3.9.7 5.4 1.6M22 12s-3.5-7-10-7M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2',
+  lock: 'M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM7 11V7a5 5 0 0 1 10 0v4',
+  key: 'm21 2-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m3 3L22 7l-3.5-3.5-3 3',
+  activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  list: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+  alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01',
+  arrowUp: 'M12 19V5m-7 7 7-7 7 7',
+  arrowDn: 'M12 5v14m7-7-7 7-7-7',
+  arrowR: 'M5 12h14m-7-7 7 7-7 7',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  refresh: 'M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5',
+  logOut: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  logIn: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  chevD: 'm6 9 6 6 6-6', chevU: 'm18 15-6-6-6 6',
+  star: 'm12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+  award: 'M12 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',
+  link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+  code: 'm16 18 6-6-6-6M8 6l-6 6 6 6',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z',
+  megaphone: 'm3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6',
+  filter: 'M22 3H2l8 9.5V19l4 2v-8.5z',
+  server: 'M3 3h18a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM3 14h18a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM6 6h.01M6 17h.01',
+  history: 'M3 3v5h5M3.05 13A9 9 0 1 0 6 5.3L3 8M12 7v5l4 2',
+  flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+  target: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 11.5a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1z',
+  gauge: 'm12 14 4-4M3.34 19a10 10 0 1 1 17.32 0',
+  scale: 'M12 3v18M5 7l7-4 7 4M5 7 2 14a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z',
+  swap: 'M16 3l5 5-5 5M21 8H7M8 21l-5-5 5-5M3 16h14',
+  wrench: 'M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18a2.1 2.1 0 0 0 3 3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z',
+  pin: 'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  copy: 'M9 9h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+  send: 'm22 2-7 20-4-9-9-4zM22 2 11 13',
+  play: 'M6 3l14 9-14 9z',
+  pause: 'M7 4h3v16H7zM14 4h3v16h-3z',
+};
+function I(n, s = 16, cls = '') {
+  const p = _P[n] || _P.info;
+  return `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+}
+
+/* ---------- domain badges ---------- */
+function tierDefOf(tierId) { return S.meta?.tiers.find((t) => t.id === tierId); }
+function tierOrder(id) { return tierDefOf(id)?.sort_order ?? 99; }
+function pointsOfTier(id) { return tierDefOf(id)?.points ?? 0; }
+function tierLvl(id) { return tierDefOf(id)?.lvl ?? 0; }
+
+function badge(tierId, size = 'sm') {
+  const t = tierDefOf(tierId);
+  const lvl = t?.lvl ?? 0;
+  return `<span class="tpill tp-${lvl}" style="${t?.low ? 'opacity:.8' : ''}" data-tip="${escA(t?.label ?? tierId)} · ${t?.points ?? 0} pts">${esc(tierId)}</span>`;
+}
+
+function titleFor(pts) {
+  const p = Math.max(0, Number(pts) || 0);
+  return (S.meta?.titles ?? []).find((t) => p >= t.minPoints) ?? (S.meta?.titles ?? []).slice(-1)[0];
+}
+function titleBadgeFor(name, pts) {
+  const t = titleFor(pts);
+  return `<span class="title-badge ${t?.cls ?? 'tb-slate'}"><span class="gem" style="color:${t?.iconColor ?? '#94a3b8'}">◆</span><span>${esc(t?.name ?? 'Rookie')}</span><span class="pts">(${fmtN(pts)} points)</span></span>`;
+}
+
+function regionChip(r) { return `<span class="chip">${I('pin', 11)} ${esc(r || '—')}</span>`; }
+function verifiedChip(v) {
+  return v ? `<span class="chip sky" data-tip="Verified Minecraft account">${I('circleCheck', 12)} Verified</span>`
+    : `<span class="chip" data-tip="Unverified — linking arrives with the Minecraft integration">${I('eyeOff', 12)} Unverified</span>`;
+}
+function mvArrow(delta) {
+  if (delta > 0) return `<span class="mv pos" data-tip="+${delta} since last update">▲${delta}</span>`;
+  if (delta < 0) return `<span class="mv neg" data-tip="${delta} since last update">▼${Math.abs(delta)}</span>`;
+  return `<span class="mv dim" data-tip="No movement">—</span>`;
+}
+
+/* ---------- avatars (procedural fallback, server-cached upstream) ---------- */
+const SKINS = ['#E8B18C', '#C68863', '#8D5A3B', '#F3C9A5', '#6E452B', '#D99B72', '#B4714E'];
+const HAIRS = ['#2E1E10', '#4A2F17', '#151515', '#6B4423', '#9C6B30', '#C9A227', '#3A3A3A', '#5E2C1A', '#7B3F00', '#20201E'];
+const EYES = ['#3B6FE0', '#2E7D32', '#6D4C41', '#512DA8', '#37474F'];
+function mcHead(name, size = 48, cls = '') {
+  const s = +size || 48;
+  return `<img class="mc-head ${cls}" style="width:${s}px;height:${s}px" loading="lazy" alt="${escA(name)} avatar"
+    src="/api/v1/avatar/${encodeURIComponent(name)}"
+    data-fb="${fallbackHeadURI(name, 64)}">`;
+}
+function fallbackHeadURI(name, size) {
+  const r = mulberry32(hashStr(String(name)));
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const c = { skin: pick(SKINS), hair: pick(HAIRS), eyes: pick(EYES) };
+  let cells = '';
+  const rect = (x, y, w, h, f) => { cells += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`; };
+  rect(0, 0, 8, 8, c.skin); rect(7, 1, 1, 6, '#00000022');
+  rect(0, 0, 8, 2, c.hair); rect(0, 2, 1, 2, c.hair); rect(7, 2, 1, 2, c.hair);
+  rect(2, 4, 1.6, 1.2, '#fff'); rect(4.4, 4, 1.6, 1.2, '#fff');
+  rect(2.5, 4.2, .9, .9, c.eyes); rect(4.9, 4.2, .9, .9, c.eyes);
+  rect(3, 6.2, 2, .7, '#00000055');
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 8 8" shape-rendering="crispEdges">${cells}</svg>`);
+}
+function headSVG(name, size, cls = 'avatar') {
+  return `<img class="${cls}" width="${size}" height="${size}" alt="${escA(name)} avatar" src="/api/v1/avatar/${encodeURIComponent(name)}"
+    data-fb="${fallbackHeadURI(name, 64)}">`;
+}
+
+/* ---------- shared page bits ---------- */
+function pageHead(ovl, title, sub, actions = '') {
+  return `<div class="flex-b mt2 mb2" style="align-items:flex-end;flex-wrap:wrap;gap:12px">
+    <div><div class="ovl">${ovl}</div><h1 style="font-size:clamp(24px,4vw,34px);letter-spacing:-.03em">${title}</h1>
+    ${sub ? `<div class="muted" style="max-width:640px">${sub}</div>` : ''}</div>
+    ${actions ? `<div class="flex-w">${actions}</div>` : ''}</div>`;
+}
+function emptyState(icon, title, sub, cta = '') {
+  return `<div class="empty"><div class="e-ic">${I(icon, 34)}</div><h4>${esc(title)}</h4><p class="small">${sub}</p>${cta ? `<div class="mt2">${cta}</div>` : ''}</div>`;
+}
+function skeleton(kind = 'rows') {
+  if (kind === 'rows') return `<div class="col">${'<div class="skel" style="height:44px;border-radius:10px"></div>'.repeat(6)}</div>`;
+  return `<div class="g g4">${'<div class="skel" style="height:90px;border-radius:14px"></div>'.repeat(4)}</div>`;
+}
+function rankCellHTML(n) {
+  if (n <= 3) return `<div class="rank-chip r${n}"><span class="n">${n}.</span></div>`;
+  return `<span class="rank-plain">${n}.</span>`;
+}
+function pager(page, pages, onPage) {
+  if (pages <= 1) return `<div class="pager"><span class="pg-info">1 / 1</span></div>`;
+  let btns = '';
+  const win = [];
+  for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - page) <= 2) win.push(i);
+  let last = 0;
+  win.forEach((i) => {
+    if (i - last > 1) btns += `<button disabled>…</button>`;
+    btns += `<button class="${i === page ? 'on' : ''}" data-pager="${onPage}" data-page="${i}">${i}</button>`;
+    last = i;
+  });
+  return `<div class="pager"><button data-pager="${onPage}" data-page="${Math.max(1, page - 1)}" ${page <= 1 ? 'disabled' : ''}>${I('chevD', 13)}</button>${btns}<button data-pager="${onPage}" data-page="${Math.min(pages, page + 1)}" ${page >= pages ? 'disabled' : ''}>${I('chevU', 13)}</button><span class="pg-info">page ${page} / ${pages}</span></div>`;
+}
+function statCard(icon, label, val, cls = '', sub = '') {
+  return `<div class="stat"><div class="ic ${cls}">${I(icon, 20)}</div><div><div class="v">${val}</div><div class="l">${esc(label)}${sub ? ` · <span style="color:var(--dim)">${esc(sub)}</span>` : ''}</div></div></div>`;
+}
+
+/* ---------- toasts / modals / confirm ---------- */
+function toast(msg, type = 'info', ms = 3800) {
+  const box = $('#toasts'); if (!box) return;
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const ic = { ok: 'circleCheck', bad: 'alert', warn: 'alert', info: 'info' }[type] || 'info';
+  el.innerHTML = `<span class="t-ic">${I(ic, 16)}</span><span>${esc(msg)}</span>`;
+  box.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 240); }, ms);
+}
+function modal(html, opts = {}) {
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="overlay" data-overlay="1"><div class="modal ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  root.querySelector('.overlay').addEventListener('mousedown', (e) => { if (e.target.dataset.overlay) closeModal(); });
+  const f = root.querySelector('[data-autofocus]'); if (f) setTimeout(() => f.focus(), 60);
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+function confirmDialog({ title, body, confirmLabel = 'Confirm', danger = false, typeText = null }) {
+  return new Promise((resolve) => {
+    const id = 'cd' + Math.random().toString(36).slice(2, 8);
+    modal(`<div class="modal-h"><h3>${title}</h3><button class="icon-btn" data-action="modal_close">${I('x', 16)}</button></div>
+      <div class="modal-b"><div class="muted" style="font-size:14px">${body}</div>
+      ${typeText ? `<div class="field mt2"><label class="label">Type <b>${escA(typeText)}</b> to confirm</label><input class="input mono" id="${id}_t" placeholder="${escA(typeText)}" autocomplete="off" data-autofocus></div>` : ''}</div>
+      <div class="modal-f"><button class="btn btn-g" data-action="modal_close">Cancel</button>
+      <button class="btn ${danger ? 'btn-bad' : 'btn-p'}" id="${id}_ok" data-action="confirm_ok" ${typeText ? 'data-disabled="1"' : ''}>${confirmLabel}</button></div>`);
+    window.__confirmResolve = (ok) => { resolve(ok); closeModal(); };
+    if (typeText) {
+      const inp = $(`#${id}_t`), okBtn = $(`#${id}_ok`);
+      inp.addEventListener('input', () => {
+        if (inp.value.trim() === typeText) okBtn.removeAttribute('data-disabled');
+        else okBtn.setAttribute('data-disabled', '1');
+      });
+    }
+  });
+}
+
+/* ---------- canvas charts (ported from the original) ---------- */
+const CHARTS = {};
+function registerChart(id, fn) { CHARTS[id] = fn; }
+function runCharts() {
+  Object.entries(CHARTS).forEach(([id, fn]) => { const cv = document.getElementById(id); if (cv) { try { fn(cv); } catch (e) { console.warn('chart', id, e); } } });
+}
+function setupCanvas(cv, h) {
+  const dpr = window.devicePixelRatio || 1, w = cv.parentElement.clientWidth;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+function chartFrame(ctx, w, h, labels, vals) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#222230'; ctx.lineWidth = 1; ctx.font = '10px ui-monospace'; ctx.fillStyle = '#71717A';
+  const max = Math.max(1, ...vals.map((v) => Math.abs(v))), min = Math.min(0, ...vals);
+  const nT = 4, pad = { l: 34, r: 8, t: 8, b: 20 };
+  for (let i = 0; i <= nT; i++) {
+    const y = pad.t + (h - pad.t - pad.b) * i / nT;
+    const v = max - (max - min) * i / nT;
+    ctx.globalAlpha = .6; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillText(String(Math.round(v)), 2, y + 3);
+  }
+  const step = Math.max(1, Math.ceil(labels.length / ((w - 42) / 46)));
+  labels.forEach((l, i) => { if (i % step === 0) ctx.fillText(l, pad.l + ((w - pad.l - pad.r) * (i + .5)) / labels.length - 8, h - 6); });
+  return { pad, max, min, bw: (w - pad.l - pad.r) / Math.max(1, labels.length) };
+}
+function lineChart(cv, labels, series, h = 190) {
+  const { ctx, w } = setupCanvas(cv, h);
+  const all = series.flatMap((s) => s.data);
+  const max = Math.max(1, ...all), min = Math.min(0, ...all);
+  ctx.clearRect(0, 0, w, h); ctx.font = '10px ui-monospace'; ctx.fillStyle = '#71717A';
+  const pad = { l: 34, r: 10, t: 10, b: 22 }, nT = 4;
+  for (let i = 0; i <= nT; i++) {
+    const y = pad.t + (h - pad.t - pad.b) * i / nT; const v = max - (max - min) * i / nT;
+    ctx.strokeStyle = '#222230'; ctx.globalAlpha = .6; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillText(String(Math.round(v)), 2, y + 3);
+  }
+  const step = Math.max(1, Math.ceil(labels.length / ((w - 44) / 48)));
+  labels.forEach((l, i) => { if (i % step === 0) ctx.fillText(l, pad.l + ((w - pad.l - pad.r) * (i + .5)) / labels.length - 10, h - 6); });
+  const X = (i) => pad.l + ((w - pad.l - pad.r) * (i + .5)) / Math.max(1, labels.length);
+  const Y = (v) => pad.t + (h - pad.t - pad.b) * (1 - (v - min) / Math.max(.001, max - min));
+  series.forEach((s) => {
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.beginPath();
+    s.data.forEach((v, i) => { i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); }); ctx.stroke();
+    if (s.fill) { ctx.lineTo(X(s.data.length - 1), Y(min)); ctx.lineTo(X(0), Y(min)); ctx.closePath(); ctx.fillStyle = s.color + '22'; ctx.fill(); }
+    if (s.dots !== false && s.data.length <= 31) { ctx.fillStyle = s.color; s.data.forEach((v, i) => { ctx.beginPath(); ctx.arc(X(i), Y(v), 2.4, 0, 7); ctx.fill(); }); }
+  });
+}
+function barChart(cv, labels, vals, h = 190, color = '#8B5CF6') {
+  const { ctx, w } = setupCanvas(cv, h);
+  const { pad, bw } = chartFrame(ctx, w, h, labels, vals);
+  vals.forEach((v, i) => {
+    const bh = Math.abs(v) / (Math.max(1, ...vals.map((x) => Math.abs(x)))) * (h - pad.t - pad.b);
+    const x = pad.l + bw * i + bw * .18, y = v >= 0 ? h - pad.b - bh : h - pad.b;
+    ctx.fillStyle = v >= 0 ? color : '#EF4444';
+    ctx.beginPath(); ctx.roundRect(x, y, bw * .64, Math.max(2, bh), 4); ctx.fill();
+  });
+}
+function hBarChart(cv, labels, vals, h, colorFn) {
+  const { ctx, w } = setupCanvas(cv, h);
+  ctx.font = '11px system-ui';
+  const max = Math.max(1, ...vals), rowH = h / vals.length, labW = Math.min(140, w * .3), pad = 8;
+  labels.forEach((l, i) => {
+    const y = i * rowH + rowH / 2;
+    ctx.fillStyle = '#A1A1AA'; ctx.textAlign = 'right'; ctx.fillText(String(l).slice(0, 22), labW - 8, y + 4);
+    const bw = (w - labW - pad - 60) * vals[i] / max;
+    ctx.fillStyle = colorFn ? colorFn(i, vals[i]) : '#8B5CF6';
+    ctx.beginPath(); ctx.roundRect(labW, y - 7, Math.max(3, bw), 14, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(fmtN(vals[i]), labW + bw + 8, y + 4);
+  });
+}
+function donutChart(cv, segs, h = 190) {
+  const { ctx, w } = setupCanvas(cv, h);
+  const cx = Math.min(w / 2, 110), cy = h / 2, r = Math.min(h / 2 - 10, 86), ir = r * .62;
+  const tot = sum(segs.map((s) => s.v)) || 1; let a = -Math.PI / 2;
+  segs.forEach((s) => {
+    const a2 = a + (s.v / tot) * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(cx, cy, r, a, a2); ctx.arc(cx, cy, ir, a2, a, true); ctx.closePath();
+    ctx.fillStyle = s.c; ctx.fill(); a = a2;
+  });
+  ctx.fillStyle = '#fff'; ctx.font = '800 20px ui-monospace'; ctx.textAlign = 'center';
+  ctx.fillText(fmtN(tot), cx, cy + 2);
+  ctx.font = '10px system-ui'; ctx.fillStyle = '#71717A'; ctx.fillText('total', cx, cy + 16);
+}
+
+/* shareable rank card (ported) */
+function drawRankCard(cv, p) {
+  const W = 900, H = 420; cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#0A0A0F'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#8B5CF6'; ctx.lineWidth = 2; ctx.strokeRect(4, 4, W - 8, H - 8);
+  ctx.fillStyle = '#FFD700'; ctx.font = '800 26px system-ui'; ctx.fillText('LALATIERS', 40, 58);
+  ctx.fillStyle = '#8B5CF6'; ctx.font = '800 26px system-ui'; ctx.fillText('TIERS', 40 + ctx.measureText('LALATIERS').width, 58);
+  ctx.fillStyle = '#A1A1AA'; ctx.font = '500 15px system-ui'; ctx.fillText('Prove Your Skill. Earn Your Tier.', 40, 84);
+  const img = new Image(); img.src = `/api/v1/avatar/${encodeURIComponent(p.name)}`;
+  const draw = () => {
+    ctx.imageSmoothingEnabled = false;
+    try { ctx.drawImage(img, 52, 120, 180, 180); } catch {}
+    ctx.strokeStyle = '#8B5CF6'; ctx.strokeRect(52, 120, 180, 180);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px system-ui'; ctx.fillText(p.name, 270, 170);
+    ctx.fillStyle = '#A1A1AA'; ctx.font = '500 20px system-ui';
+    const rank = p.points.rank;
+    ctx.fillText(`Overall rank ${rank ? '#' + rank : '—'}   ·   ${fmtN(p.points.current)} pts   ·   region ${p.player.region}${p.player.verified ? '   ·   verified' : ''}`, 270, 204);
+    const tiers = (p.tiers || []).slice(0, 6);
+    let x = 270; ctx.font = '700 18px ui-monospace';
+    tiers.forEach((t) => {
+      const def = S.meta.tiers.find((d) => d.id === t.tier) || { color: '#8B5CF6' };
+      const g = S.meta.gamemodes.find((g) => g.id === t.gamemode);
+      ctx.fillStyle = def.color; ctx.globalAlpha = .16; ctx.beginPath(); ctx.roundRect(x - 8, 240, 110, 44, 9); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = def.color; ctx.stroke();
+      ctx.fillStyle = def.color; ctx.fillText(t.tier, x + 2, 262);
+      ctx.fillStyle = '#A1A1AA'; ctx.font = '500 12px system-ui'; ctx.fillText((g?.name || '').slice(0, 11), x + 2, 276); ctx.font = '700 18px ui-monospace';
+      x += 122;
+    });
+    if (!tiers.length) { ctx.fillStyle = '#71717A'; ctx.fillText('Unranked — prove your skill.', 270, 262); }
+    ctx.fillStyle = '#5F5F6B'; ctx.font = '500 13px system-ui';
+    ctx.fillText(`Generated ${fmtDate(Date.now())} · lalatiers competitive ranking platform`, 40, H - 30);
+  };
+  if (img.complete && img.naturalWidth) draw(); else img.onload = draw;
+}
+
+
+
+/* LalaTiers — centralized gamemode icon registry.
+   Every gamemode icon in the UI comes from here: one source, consistent sizes,
+   accessible labels, and a graceful fallback if an asset is missing. */
+
+const MAP = {
+  overall: '/icons/gamemodes/overall.svg',
+  vanilla: '/icons/gamemodes/vanilla.svg',
+  nethpot: '/icons/gamemodes/nethpot.svg',
+  diapot: '/icons/gamemodes/diapot.svg',
+  pot: '/icons/gamemodes/pot.svg',
+  uhc: '/icons/gamemodes/uhc.svg',
+  axe: '/icons/gamemodes/axe.svg',
+  mace: '/icons/gamemodes/mace.svg',
+  sword: '/icons/gamemodes/sword.svg',
+  smp: '/icons/gamemodes/smp.svg',
+  spearmace: '/icons/gamemodes/spearmace.svg',
+  diasmp: '/icons/gamemodes/diasmp.svg',
+  cart: '/icons/gamemodes/cart.svg',
+  manhunt: '/icons/gamemodes/manhunt.svg',
+};
+
+const FALLBACK = '/icons/gamemodes/generic.svg';
+
+/**
+ * Gamemode icon markup.
+ * @param {string} gmId gamemode id (or 'overall')
+ * @param {number} size px
+ * @param {string} label accessible label (defaults to id)
+ */
+function gmIcon(gmId, size = 16, label = '') {
+  const src = MAP[gmId] || FALLBACK;
+  const alt = label || gmId;
+  return `<img class="gm-ico" style="width:${size}px;height:${size}px" src="${src}" alt="${escA(alt)}" title="${escA(alt)}" loading="lazy" data-fb="${FALLBACK}">`;
+}
+
+function iconSrc(gmId) { return MAP[gmId] || FALLBACK; }
+
+
+
+/* LalaTiers — tester panel client.
+   Full evaluation pipeline UI: score sheet with weighted suggestion preview,
+   deviation justification, queue lifecycle, own results, account settings. */
+
+const ui = { tab: 'submit', overview: null, criteria: [], submit: {}, result: null };
+
+const TST_TABS = [['submit', 'Submit test', 'swords'], ['queue', 'Queue', 'clock'], ['results', 'My results', 'list'], ['settings', 'Settings', 'settings']];
+
+function registerTesterPages() {
+  PAGES.tester = PageTester;
+  Object.assign(ACTIONS, {
+    tx_tab: (el) => { ui.tab = el.dataset.tab; rerender(); },
+    tx_signout: async () => { try { await api('/api/v1/auth/logout', { method: 'POST', body: {} }); } catch {} await refreshSession(); render(); toast('Signed out', 'ok'); },
+    tx_claim: actionClaim,
+    tx_advance: actionAdvance,
+    tx_edit: actionEditResult,
+    tx_gm_pick: (el) => { ui.submit.gmId = el.value; loadCriteria(el.value); paintSuggestion(); },
+    tx_score: (el) => { ui.submit.scores[el.dataset.c] = +el.value; paintSuggestion(); },
+    tx_disp: () => {},
+  });
+  Object.assign(SUBMITS, {
+    tx_submit_do: submitResult,
+    tx_disp_do: submitDisplayName,
+    tx_edit_do: submitEditResult,
+    tx_claim_all: () => {},
+  });
+}
+
+
+async function refreshSession() {
+  await refreshMe();
+  window.dispatchEvent(new CustomEvent('rerender'));
+}
+
+async function PageTester() {
+  const u = S.user;
+  if (!u) return emptyState('lock', 'Tester login required', 'Sign in with tester credentials.', '<a class="btn btn-g" href="#/tester-login">Tester login</a>');
+  if (!S.perms.has('view_tester_dashboard')) return emptyState('lock', 'Access denied', 'The tester panel requires a Tester account.');
+  try {
+    ({ data: ui.overview } = await api('/api/v1/tester/overview'));
+  } catch (e) {
+    return emptyState('alert', 'Could not load the workspace', esc(e.message));
+  }
+  if (!ui.criteria.length && ui.overview.assignment) loadCriteria(ui.overview.assignment.gamemodes[0]);
+  const body = { submit: tstSubmit, queue: tstQueue, results: tstResults, settings: tstSettings }[ui.tab] || tstSubmit;
+  return `<div class="wrap section" style="padding-top:26px"><div class="adm">
+  <aside class="adm-side">
+    <div class="adm-brand"><img src="/icons/logo.png" alt="" style="width:34px;height:34px;border-radius:9px"><span><b>Tester Panel</b><span class="xs dim">${esc(S.meta.platform.platformName)}</span></span></div>
+    ${TST_TABS.map(([id, l, ic]) => `<button class="adm-nav ${ui.tab === id ? 'on' : ''}" data-action="tx_tab" data-tab="${id}">${I(ic, 16)} ${l}</button>`).join('')}
+    <span class="adm-spacer"></span>
+    <div class="adm-me">${headSVG(u.display, 30)}<span style="min-width:0"><b>${esc(u.display)}</b><span class="xs dim">Tester · @${esc(u.username)}</span></span></div>
+    <button class="adm-nav" style="color:#F87171" data-action="tx_signout">${I('logOut', 16)} Sign out</button>
+  </aside>
+  <div class="adm-main">${body()}</div>
+  </div></div>`;
+}
+
+function tstHero(kicker, title, sub, chips = '') {
+  return `<div class="adm-hero"><div><div class="adm-kicker">${kicker}</div><h1>${title}</h1><div class="sub">${sub}</div></div>
+  <div class="flex-w">${chips}</div></div>`;
+}
+
+/* ---------- submit ---------- */
+function tstSubmit() {
+  const o = ui.overview;
+  const a = o.assignment;
+  if (!a) return `${tstHero('Testing', 'Submit test', 'You have no tester assignment yet — ask an admin to assign your gamemodes and regions.')}`;
+  const gms = a.gamemodes.map((id) => (S.meta.gamemodes || []).find((g) => g.id === id)).filter(Boolean);
+  const tierOpts = (S.meta.tiers || []).filter((t) => t.id !== 'UNR');
+  const regions = (S.meta.regions || []).filter((r) => a.regions.includes(r.id));
+  const suggestion = computeSuggestion();
+  return `${tstHero('Testing', 'Submit test', 'Report a player\u2019s evaluated test result. Submissions go through the approval pipeline — nothing publishes without review unless you hold the publish permission and are exempted.', `<span class="chip vio">${I('shieldCheck', 12)} pipeline enforced</span><span class="chip ${a.requiresApproval ? 'warn' : 'ok'}">${a.requiresApproval ? 'requires approval' : 'direct publish permitted'}</span>`)}
+  <div class="card"><div class="flex mb1">${I('swords', 16, 'st-ico')}<b>New test result</b></div>
+    <form class="col" data-submit="tx_submit_do" style="gap:12px">
+      <div class="g g2" style="gap:12px">
+        <div><label class="label">Player name <span class="req">*</span></label><input class="input" name="name" required maxlength="16" pattern="[A-Za-z0-9_]{2,16}" placeholder="Minecraft username"></div>
+        <div><label class="label">Region <span class="req">*</span></label><select class="select" name="region">${regions.map((r) => `<option value="${escA(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>
+      </div>
+      <div class="g g2" style="gap:12px">
+        <div><label class="label">Gamemode <span class="req">*</span></label><select class="select" name="gm" data-change="tx_gm_pick">${gms.map((g) => `<option value="${escA(g.id)}">${esc(g.name)}</option>`).join('')}</select></div>
+        <div><label class="label">Rank earned <span class="req">*</span></label><select class="select" name="rec" required><option value="">Select rank…</option>${tierOpts.map((t) => `<option value="${escA(t.id)}">${t.id} — ${escA(t.label)}</option>`).join('')}</select></div>
+      </div>
+      <div class="hint">Previous rank is tracked automatically by the server from the player's current tier. Round numbers are informational for reviewers; the score sheet decides the suggested tier.</div>
+      <div class="card" style="background:rgba(15,23,42,.8)">
+        <b class="small">${I('gauge', 14, 'st-ico')} Evaluation score sheet <span class="xs dim">(1–10 per criterion)</span></b>
+        <div class="mt1" id="score-rows">${criteriaRows(a.gamemodes[0])}</div>
+        <div class="flex-b mt1" style="padding:8px 0 0">
+          <span class="small">Weighted suggestion: <b id="sugg-tier" style="color:#818cf8">${suggestion.tier}</b> <span class="xs dim">avg ${suggestion.avg}</span></span>
+          <span class="xs dim" id="sugg-dev"></span>
+        </div>
+        <div class="field mt1 hide" id="deviation-row"><label class="label">Deviation justification <span class="req">*</span></label>
+          <textarea class="textarea" name="deviationNote" maxlength="1000" placeholder="Why does your recommendation differ from the suggestion?"></textarea></div>
+      </div>
+      <div class="g g3" style="gap:12px">
+        <div><label class="label">Rounds played</label><input class="input" type="number" name="roundsPlayed" min="0" max="100" value="6"></div>
+        <div><label class="label">Rounds won</label><input class="input" type="number" name="roundsWon" min="0" max="100" value="3"></div>
+        <div><label class="label">Rounds lost</label><input class="input" type="number" name="roundsLost" min="0" max="100" value="3"></div>
+      </div>
+      <div><label class="label">Public feedback</label><textarea class="textarea" name="publicFeedback" maxlength="1000" placeholder="Shown on the public result (no confidential info)"></textarea></div>
+      ${a.canViewNotes ? `<div><label class="label">Confidential staff notes</label><textarea class="textarea" name="staffNotes" maxlength="1000" placeholder="Only reviewers with view_notes can read this"></textarea></div>` : ''}
+      <div><label class="label">Evidence links (VOD etc.)</label><input class="input" name="evidence" maxlength="500" placeholder="https://…"></div>
+      <div class="flex-w"><button class="btn btn-p">${I('send', 14)} Submit for review</button></div>
+    </form></div>
+  <div class="card pad0"><div class="card-h"><h3>${I('list', 15)} My recent submissions (${o.results.length})</h3></div>
+  ${o.results.length ? `<div class="scroll-x"><table class="tbl"><thead><tr><th>Date</th><th>Player</th><th>Gamemode</th><th>Rank change</th><th>Status</th></tr></thead><tbody>
+  ${o.results.slice(0, 12).map((r) => `<tr><td class="small nowrap dim">${fmtDate(r.submittedAt || r.publishedAt)}</td>
+    <td class="small"><b>${esc(r.player)}</b></td>
+    <td class="small">${esc(r.gamemodeName || r.gamemode)}</td>
+    <td class="nowrap"><span class="flex-w">${badge(r.from, 'xs')}<span class="dim xs">→</span>${badge(r.recommended, 'xs')}</span></td>
+    <td><span class="chip ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'bad' : 'warn'}">${esc(r.status)}</span>${r.status === 'rejected' && r.rejectionReason ? `<span class="xs dim" style="display:block">Reason: ${esc(r.rejectionReason)}</span>` : ''}</td></tr>`).join('')}
+  </tbody></table></div>`
+    : `<div style="padding:18px">${emptyState('swords', 'Nothing submitted yet', 'Results you submit will be listed here.')}</div>`}</div>`;
+}
+
+function criteriaRows(gmId) {
+  const base = S.meta.baseCriteria || [];
+  const extra = (S.meta.gamemodes || []).find((g) => g.id === gmId)?.criteria || [];
+  const rows = [...base, ...(extra || [])];
+  return rows.map((c) => `
+    <div class="score-row">
+      <span class="nm">${esc(c.label)} <span class="wt">×${c.weight}</span></span>
+      <input type="range" min="1" max="10" step="1" value="5" data-input="tx_score_live" data-c="${escA(c.id)}" style="flex:1" aria-label="${escA(c.label)} score">
+      <span class="sv" id="sv_${escA(c.id)}">5</span>
+    </div>`).join('');
+}
+
+function computeSuggestion() {
+  const scores = ui.submit.scores || {};
+  const crits = [...(S.meta.baseCriteria || []), ...((S.meta.gamemodes || []).find((g) => g.id === ui.submit.gmId)?.criteria || [])];
+  const tw = crits.reduce((a, c) => a + (c.weight || 1), 0);
+  const avg = crits.reduce((a, c) => a + (scores[c.id] || 5) * (c.weight || 1), 0) / Math.max(.001, tw);
+  const th = S.meta.scoring?.suggestionThresholds || [];
+  for (const [min, tier] of th) if (avg >= min) return { tier, avg: avg.toFixed(2) };
+  return { tier: 'UNR', avg: avg.toFixed(2) };
+}
+function paintSuggestion() {
+  const el = $('#sugg-tier'); if (!el) return;
+  const s = computeSuggestion();
+  el.textContent = s.tier;
+  const avgEl = $('#sugg-dev');
+  const rec = document.querySelector('select[name="rec"]')?.value;
+  const th = S.meta.scoring?.suggestionThresholds || [];
+  const order = (id) => (S.meta.tiers.find((t) => t.id === id)?.sort_order ?? 99);
+  const dev = rec ? Math.abs(order(rec) - order(s.tier)) : 0;
+  const need = dev >= (S.meta.scoring?.suggestionDeviation ?? 2);
+  if (avgEl) avgEl.textContent = need ? `⚠ deviates ${dev} tier(s) — justification required` : `within ${dev} tier(s) of suggestion`;
+  $('#deviation-row')?.classList.toggle('hide', !need);
+}
+function loadCriteria(gmId) {
+  ui.submit.gmId = gmId;
+  ui.submit.scores = {};
+  const rows = $('#score-rows');
+  if (rows) rows.innerHTML = criteriaRows(gmId);
+}
+CHANGES.tx_gm_pick = (el) => { ui.submit.gmId = el.value; ui.submit.scores = {}; loadCriteria(el.value); paintSuggestion(); };
+
+async function submitResult(f) {
+  const scores = {};
+  f.querySelectorAll('input[type="range"][data-c]').forEach((r) => { scores[r.dataset.c] = +r.value; });
+  const body = {
+    playerName: f.name.value.trim(),
+    gmId: f.gm.value,
+    regionId: f.region.value,
+    recTier: f.rec.value,
+    scores,
+    roundsPlayed: +f.roundsPlayed.value || 0,
+    roundsWon: +f.roundsWon.value || 0,
+    roundsLost: +(f.querySelector('[name="roundsLost"]')?.value ?? 0),
+    publicFeedback: f.publicFeedback?.value || '',
+    staffNotes: f.staffNotes?.value || '',
+    evidence: f.evidence?.value || '',
+    deviationNote: f.deviationNote?.value || '',
+  };
+  const btn = f.querySelector('button[type="submit"], button:not([type])');
+  if (btn) btn.disabled = true;
+  try {
+    const { data } = await api('/api/v1/tester/results', { method: 'POST', body, silent: true });
+    toast(`Submitted — status: ${data.status} (suggested ${data.suggestion}, avg ${data.suggestionAvg})`, 'ok', 6000);
+    ui.tab = 'results';
+    rerender();
+  } catch (e) { toast(esc(e.message), 'bad', 6000); }
+  finally { if (btn) btn.disabled = false; }
+}
+
+/* live score input */
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.matches('input[type="range"][data-c]')) {
+    const sv = document.getElementById('sv_' + el.dataset.c);
+    if (sv) sv.textContent = el.value;
+    ui.submit.scores[el.dataset.c] = +el.value;
+    paintSuggestion();
+  }
+});
+
+/* ---------- queue ---------- */
+function tstQueue() {
+  const o = ui.overview;
+  const active = o.queue.filter((r) => r.claimedBy === S.user.id && !['Completed', 'Cancelled', 'Expired'].includes(r.status));
+  const waiting = o.queue.filter((r) => r.status === 'Waiting');
+  return `${tstHero('Queue', 'Assigned testing queue', `Requests across your certified gamemodes (${esc((o.assignment?.gamemodes || []).join(', '))}). Claim limits: ${o.assignment?.maxAssigned ?? 5}.`, `<span class="chip vio">${o.activeAssigned} active</span>`)}
+  <div class="card pad0"><div class="card-h"><h3>${I('clock', 15)} My active tests</h3></div>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th>Player</th><th>Gamemode</th><th>Region</th><th>Status</th><th></th></tr></thead><tbody>
+    ${active.map((r) => `<tr><td class="small b">${esc(r.player)}</td><td class="small">${esc(r.gamemodeName || r.gamemode)}</td><td class="small muted">${esc(r.region)}</td>
+      <td><span class="chip ${r.status === 'Testing' ? 'vio' : 'sky'}">${esc(r.status)}</span></td>
+      <td class="nowrap">${nextActions(r)}</td></tr>`).join('') || `<tr><td colspan="5">${emptyState('clock', 'Nothing claimed', 'Claim a waiting request below.')}</td></tr>`}
+    </tbody></table></div></div>
+  <div class="card pad0"><div class="card-h"><h3>${I('list', 15)} Waiting in your gamemodes (${waiting.length})</h3></div>
+    <div class="scroll-x"><table class="tbl"><thead><tr><th>#</th><th>Player</th><th>Gamemode</th><th>Region</th><th>Waiting</th><th></th></tr></thead><tbody>
+    ${waiting.map((r, i) => `<tr><td class="num">${r.position ?? i + 1}</td><td class="small b">${esc(r.player)}</td><td class="small">${esc(r.gamemodeName || r.gamemode)}</td><td class="small muted">${esc(r.region)}</td><td class="dim small nowrap">${ago(r.requestedAt)}</td>
+      <td><button class="btn btn-p btn-xs" data-action="tx_claim" data-id="${escA(r.id)}" data-name="${escA(r.player)}">${I('check', 11)} Claim</button></td></tr>`).join('')
+    || `<tr><td colspan="6">${emptyState('check', 'Queue is clear', 'No waiting requests in your gamemodes.')}</td></tr>`}
+    </tbody></table></div></div>`;
+}
+
+function nextActions(r) {
+  const flow = { Assigned: ['Accepted'], Accepted: ['Scheduled', 'Testing'], Scheduled: ['Testing'], Testing: ['Awaiting Result'] };
+  const next = flow[r.status] || [];
+  return next.map((s) => `<button class="btn btn-g btn-xs" data-action="tx_advance" data-id="${escA(r.id)}" data-status="${escA(s)}">${esc(s)}</button>`).join(' ')
+    + (r.status === 'Testing' ? ` <a class="btn btn-p btn-xs" href="#/tester" data-action="tx_tab" data-tab="submit">Submit result</a>` : '');
+}
+
+async function actionClaim(el) {
+  try {
+    await api(`/api/v1/tester/requests/${encodeURIComponent(el.dataset.id)}/claim`, { method: 'POST', body: {} });
+    toast(`Claimed ${el.dataset.name}'s request`, 'ok');
+    rerender();
+  } catch { /* toast shown */ }
+}
+async function actionAdvance(el) {
+  try {
+    await api(`/api/v1/tester/requests/${encodeURIComponent(el.dataset.id)}/advance`, { method: 'POST', body: { status: el.dataset.status } });
+    toast(`Request → ${el.dataset.status}`, 'ok');
+    rerender();
+  } catch { /* toast shown */ }
+}
+
+/* ---------- my results ---------- */
+function tstResults() {
+  const o = ui.overview;
+  const editable = o.results.filter((r) => ['draft', 'pending', 'changes_requested'].includes(r.status));
+  return `${tstHero('History', 'My results', 'Submitted evaluations and their review outcome. Drafts and pending results can be edited until reviewed.', `<span class="chip">${o.results.length} total</span>`)}
+  <div class="card pad0"><div class="scroll-x"><table class="tbl"><thead><tr><th>Date</th><th>Player</th><th>Gamemode</th><th>Change</th><th>Suggestion</th><th>Status</th><th></th></tr></thead><tbody>
+  ${o.results.map((r) => `<tr><td class="small nowrap dim">${fmtDate(r.submittedAt || r.publishedAt)}</td>
+    <td class="small b">${esc(r.player)}</td><td class="small">${esc(r.gamemodeName || r.gamemode)}</td>
+    <td class="nowrap"><span class="flex-w">${badge(r.from, 'xs')}<span class="dim xs">→</span>${badge(r.recommended, 'xs')}</span></td>
+    <td class="small">${r.suggestion ? badge(r.suggestion, 'xs') : '—'}${r.suggestionAvg != null ? `<span class="xs dim"> ${r.suggestionAvg}</span>` : ''}</td>
+    <td><span class="chip ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'bad' : 'warn'}">${esc(r.status)}</span>
+      ${r.status === 'rejected' && r.rejectionReason ? `<span class="xs dim" style="display:block;max-width:220px">${esc(r.rejectionReason)}</span>` : ''}
+      ${r.status === 'changes_requested' && r.changeNote ? `<span class="xs dim" style="display:block;max-width:220px">Reviewer: ${esc(r.changeNote)}</span>` : ''}</td>
+    <td>${editable.includes(r) ? `<button class="btn btn-g btn-xs" data-action="tx_edit" data-id="${escA(r.id)}">${I('pencil', 11)} Edit</button>` : ''}</td></tr>`).join('')
+    || `<tr><td colspan="7">${emptyState('swords', 'Nothing submitted yet', 'Submit your first evaluation from the Submit tab.')}</td></tr>`}
+  </tbody></table></div></div>`;
+}
+
+async function actionEditResult(el) {
+  try {
+    const { data } = await api(`/api/v1/tester/results/${encodeURIComponent(el.dataset.id)}`);
+    const r = data.result;
+    const tierOpts = (S.meta.tiers || []).filter((t) => t.id !== 'UNR');
+    modal(`<div class="modal-h"><h3>Edit result — ${esc(r.player)}</h3><button class="icon-btn" data-action="modal_close">${I('x', 16)}</button></div>
+    <form class="modal-b col" data-submit="tx_edit_do" data-id="${escA(r.id)}" style="gap:10px">
+      <div><label class="label">Rank earned</label><select class="select" name="recTier">${tierOpts.map((t) => `<option value="${escA(t.id)}" ${t.id === r.recommended ? 'selected' : ''}>${t.id} — ${escA(t.label)}</option>`).join('')}</select></div>
+      <div><label class="label">Rounds played / won</label><div class="flex"><input class="input" type="number" name="roundsPlayed" min="0" max="100" value="${r.rounds[0]}" style="width:110px"><input class="input" type="number" name="roundsWon" min="0" max="100" value="${r.rounds[1]}" style="width:110px"></div></div>
+      <div><label class="label">Public feedback</label><textarea class="textarea" name="publicFeedback">${esc(r.feedback || '')}</textarea></div>
+      ${r.staffNotes != null ? `<div><label class="label">Confidential staff notes</label><textarea class="textarea" name="staffNotes">${esc(r.staffNotes || '')}</textarea></div>` : ''}
+      <div><label class="label">Deviation justification</label><textarea class="textarea" name="deviationNote">${esc(r.deviationNote || '')}</textarea></div>
+      <button class="btn btn-p">Save & resubmit</button></form>`);
+  } catch { /* toast shown */ }
+}
+
+async function submitEditResult(f) {
+  try {
+    await api(`/api/v1/tester/results/${encodeURIComponent(f.dataset.id)}`, {
+      method: 'PATCH',
+      body: {
+        recTier: f.recTier.value,
+        roundsPlayed: +f.roundsPlayed.value || 0,
+        roundsWon: +f.roundsWon.value || 0,
+        publicFeedback: f.publicFeedback.value,
+        staffNotes: f.staffNotes?.value || '',
+        deviationNote: f.deviationNote.value,
+      },
+    });
+    closeModal();
+    toast('Result updated and resubmitted for review', 'ok');
+    rerender();
+  } catch { /* toast shown */ }
+}
+
+/* ---------- settings ---------- */
+function tstSettings() {
+  const u = S.user;
+  return `${tstHero('Account', 'Settings', 'Change your display name and password. Your tester login uses the ID and password set here.')}
+  <div class="g g2">
+    <div class="card"><div class="flex mb1">${I('pencil', 16, 'st-ico sky')}<b>Display name</b></div>
+      <form class="col" data-submit="tx_disp_do" style="gap:10px">
+        <div><label class="label">Shown in the panel & on results</label><input class="input" name="display" required maxlength="24" value="${escA(u.display)}"></div>
+        <button class="btn btn-p btn-sm">Save name</button></form>
+      <div class="mt2 col" style="gap:6px">
+        <div class="flex-b"><span class="small muted">ID</span><span class="small mono">@${esc(u.username)}</span></div>
+        <div class="flex-b"><span class="small muted">Rank</span><span class="chip vio">${esc(S.roles[0]?.name || 'Tester')}</span></div>
+        <div class="flex-b"><span class="small muted">Member since</span><span class="small">${fmtDate(u.createdAt)}</span></div>
+        <div class="flex-b"><span class="small muted">Last login</span><span class="small">${ago(u.lastLoginAt)}</span></div>
+      </div></div>
+    <div class="card"><div class="flex mb1">${I('key', 16, 'st-ico')}<b>Change password</b></div>
+      <form class="col" data-submit="pass_change" style="gap:10px">
+        <div><label class="label">Current password <span class="req">*</span></label><input class="input" type="password" name="cur" required autocomplete="current-password"></div>
+        <div><label class="label">New password <span class="req">*</span></label><input class="input" type="password" name="pw" required minlength="8" autocomplete="new-password"></div>
+        <div><label class="label">Confirm new password <span class="req">*</span></label><input class="input" type="password" name="pw2" required minlength="8"></div>
+        <button class="btn btn-p btn-sm">${I('key', 13)} Update password</button></form></div>
+  </div>
+  <div class="card"><div class="flex-b"><div><b>${I('logOut', 14)} Sign out</b><div class="xs dim">Ends this session on this device.</div></div>
+    <button class="btn btn-bad btn-sm" data-action="tx_signout">Sign out</button></div></div>`;
+}
+
+async function submitDisplayName(f) {
+  try {
+    await api('/api/v1/auth/me', { method: 'PATCH', body: { display: f.display.value.trim() } });
+    await refreshSession();
+    toast('Display name updated', 'ok');
+  } catch { /* toast shown */ }
+};
+
+
+/* ================= tester page shell =================
+   Tester authentication and the tester workspace on their own dedicated
+   page. Access is permission-based and enforced server-side; the shell only
+   routes between login / denied / panel views and repaints on rerender and
+   page-rendered events. */
+
+/* Hash-navigation helpers kept for parity with the module code (the workspace
+   itself repaints through render()/rerender(), not hash routes). */
+function go(h) { if (location.hash === h) render(); else location.hash = h; }
+function rerender() { window.dispatchEvent(new CustomEvent('rerender')); }
+
+function topbarHtml() {
+  return `<nav class="nav"><div class="nav-in">
+    <a class="logo" href="/"><img src="/icons/logo.png" alt="LalaTiers" style="width:42px;height:42px;border-radius:11px;display:block"><span class="wordmark">LalaTiers</span></a>
+    <div class="nav-right">
+      <a class="nav-btn" href="/">${I('home', 16)}<span class="lbl">Public site</span></a>
+      <a class="nav-btn" href="/admin">${I('settings', 16)}<span class="lbl">Admin</span></a>
+    </div>
+  </div></nav>`;
+}
+
+function staffLoginCard(kind, submitName, title, sub, extra = '') {
+  return `<div class="wrap" style="min-height:calc(100vh - var(--nav-h) - 140px);display:grid;place-items:center;padding:34px 20px">
+  <div class="card card-glow" style="width:100%;max-width:360px;padding:30px 28px;animation:fUp .35s ease backwards">
+    <div class="center" style="margin-bottom:18px">
+      <img src="/icons/logo.png" alt="" style="width:42px;height:42px;border-radius:11px;display:inline-block">
+      <h1 class="display" style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:12px">${title}</h1>
+      <p class="small dim">${sub}</p>
+      ${extra}
+    </div>
+    <form class="col" data-submit="${submitName}" data-role="${kind}" style="gap:13px">
+      <div><label class="label">ID</label><input class="input" name="username" required autocomplete="username" placeholder="Staff ID"></div>
+      <div><label class="label">Password</label><input class="input" type="password" name="password" required autocomplete="current-password" placeholder="Password"></div>
+      <div id="totp-row" class="hide"><label class="label">2FA code</label><input class="input mono" name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"></div>
+      <button class="btn btn-p btn-block btn-lg">${I('logIn', 15)} Sign in</button>
+    </form>
+  </div></div>`;
+}
+
+/* Role-gated login: a tester signing in with admin credentials is sent to the
+   admin page; the server enforces real access on every API call regardless. */
+async function submitRoleLogin(f) {
+  const btn = f.querySelector('button[type="submit"], button:not([type])');
+  if (btn) btn.disabled = true;
+  try {
+    await api('/api/v1/auth/login', {
+      method: 'POST', silent: true,
+      body: { username: f.username.value, password: f.password.value, code: f.code?.value || undefined },
+    });
+    await refreshMe();
+    toast(`Welcome back, ${S.user.display} — signed in as ${S.roles[0]?.name || 'staff'}`, 'ok');
+    const gate = f.dataset.role;
+    if (gate && !S.roles.some((r) => r.id === gate)) {
+      toast(`You are signed in as ${S.roles[0]?.name || 'staff'} — use the matching panel`, 'warn');
+      if (has('view_admin_panel')) location.href = '/admin';
+      else if (has('view_tester_dashboard')) location.href = '/tester';
+      else render();
+      return;
+    }
+    render();
+  } catch (e) {
+    if (String(e.message).includes('2FA')) {
+      $('#totp-row')?.classList.remove('hide');
+      toast('Enter your 2FA code for this account', 'warn');
+    }
+    toast(esc(e.message), 'bad');
+  } finally { if (btn) btn.disabled = false; }
+}
+SUBMITS.tx_login = submitRoleLogin;
+
+/* Password change from the tester Settings tab (same endpoint as the old
+   dashboard; form fields identical). */
+async function submitPassChange(f) {
+  if (f.pw.value !== f.pw2.value) { toast('Passwords do not match', 'bad'); return; }
+  try {
+    await api('/api/v1/auth/change-password', { method: 'POST', body: { current: f.cur.value, next: f.pw.value, confirm: f.pw2.value } });
+    toast('Password updated', 'ok');
+    f.reset();
+  } catch { /* toast shown by api() */ }
+}
+SUBMITS.pass_change = submitPassChange;
+
+function testerLoginView() {
+  const maint = S.meta.maintenance?.enabled
+    ? `<div class="note-conf mt2" style="text-align:left">${I('pause', 13)} Maintenance mode is ON — the public site is offline; staff sign-in stays available.</div>`
+    : '';
+  return staffLoginCard('tester', 'tx_login', 'Tester Login', 'Testing staff only', maint)
+    + `<div class="center" style="padding:6px 20px 44px"><a class="btn btn-g btn-sm" href="/admin">${I('settings', 13)} Admin login instead</a></div>`;
+}
+
+function testerDeniedView() {
+  const adminOk = has('view_admin_panel');
+  return `<div class="wrap section"><div class="card center" style="max-width:520px;margin:40px auto">
+    <div class="e-ic">${I('lock', 40)}</div>
+    <h4 style="margin-top:8px">No tester access</h4>
+    <p class="small muted">You are signed in as <b>${esc(S.user.display)}</b> (${esc(S.roles[0]?.name || 'staff')}). The tester workspace requires the <code>view_tester_dashboard</code> permission with an active tester assignment — enforced on the server for every request.</p>
+    <div class="mt2 flex-w" style="justify-content:center">
+      ${adminOk ? `<a class="btn btn-p" href="/admin">${I('settings', 14)} Open Admin Panel</a>` : ''}
+      <a class="btn btn-g" href="/">${I('home', 14)} Public leaderboard</a>
+      <button class="btn btn-g" data-action="tx_signout">${I('logOut', 14)} Sign out</button>
+    </div></div></div>`;
+}
+
+function maintScreen() {
+  return `<div class="maint"><div><img src="/icons/logo.png" alt="" style="width:44px;height:44px;border-radius:11px;display:block;margin:0 auto">
+  <h1 style="margin-top:18px;font-size:clamp(26px,5vw,40px)">Scheduled maintenance</h1>
+  <p class="muted" style="max-width:520px;margin:10px auto">${esc(S.meta?.platform?.platformName ?? 'LalaTiers')} is temporarily offline. Staff sign-in remains available.</p>
+  <div class="flex" style="justify-content:center;margin-top:18px"><button class="btn btn-g" data-action="tx_signout">Sign out</button></div></div></div>`;
+}
+
+function fatalScreen() {
+  return `<div class="empty" style="padding:90px 20px"><div class="e-ic">${I('server', 40)}</div>
+  <h4>Service temporarily unreachable</h4>
+  <p class="small">The server did not respond. This is usually a cold start or a network hiccup — try again.</p>
+  <div class="mt2"><button class="btn btn-p" data-action="retry_boot">${I('refresh', 14)} Retry</button></div></div>`;
+}
+ACTIONS.retry_boot = () => boot();
+ACTIONS.modal_close = () => closeModal();
+ACTIONS.confirm_ok = () => window.__confirmResolve?.(true);
+
+function paint(html) {
+  $('#nav-root').innerHTML = topbarHtml();
+  $('#app').innerHTML = `<main id="main" class="wrap section">${html}</main>`;
+  afterRender();
+}
+function afterRender() { window.dispatchEvent(new CustomEvent('page-rendered')); }
+
+function render() {
+  if (!S.meta) return;
+  const staffBypass = !!(S.user && (has('view_admin_panel') || has('view_tester_dashboard')));
+  let view;
+  if (!S.meta.setupDone) { location.href = '/admin'; return; } // owner setup lives on the admin page
+  else if (!S.user) view = 'login';
+  else if (!has('view_tester_dashboard')) view = 'denied';
+  else view = 'panel';
+  if (S.meta.maintenance?.enabled && !staffBypass && view === 'denied') { paint(maintScreen()); return; }
+  const fns = { login: testerLoginView, denied: testerDeniedView, panel: PageTester };
+  const seq = ++renderSeq;
+  Promise.resolve(fns[view]()).then((resolved) => {
+    if (seq !== renderSeq) return;
+    paint(resolved);
+    window.scrollTo(0, 0);
+  }).catch((e) => {
+    if (seq !== renderSeq) return;
+    console.error(e);
+    paint(`<div class="card">${emptyState('alert', 'Something went wrong', esc(e.message), '<button class="btn btn-g" data-action="retry_boot">Reload</button>')}</div>`);
+  });
+}
+let renderSeq = 0;
+
+/* ---------------- delegated events (CSP-safe, no inline handlers) ---------------- */
+document.addEventListener('error', (e) => {
+  const t = e.target;
+  if (!t || t.tagName !== 'IMG') return;
+  if (t.dataset.fb && !t.dataset.fbDone) {
+    t.dataset.fbDone = '1';
+    t.src = t.dataset.fb;
+  } else if (t.hasAttribute('data-err-hide')) {
+    t.style.visibility = 'hidden';
+  }
+}, true);
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (el) {
+    e.preventDefault();
+    ACTIONS[el.dataset.action]?.(el, e);
+  }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  const a = f.getAttribute('data-submit');
+  if (a && SUBMITS[a]) { e.preventDefault(); SUBMITS[a](f, e); }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  const name = el.dataset.change;
+  if (name && CHANGES[name]) CHANGES[name](el, e);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function spawnParticles() {
+  const box = document.getElementById('particles');
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const N = 14;
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('i');
+    const size = 2 + Math.random() * 4;
+    d.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${size}px;height:${size}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${(Math.random() * 10).toFixed(1)}s`;
+    box.appendChild(d);
+  }
+}
+
+async function boot() {
+  spawnParticles();
+  $('#app').innerHTML = `<main class="wrap section"><div class="skel" style="height:120px;border-radius:14px"></div></main>`;
+  try {
+    await Promise.all([loadMeta(), refreshMe()]);
+  } catch (e) {
+    $('#app').innerHTML = `<main class="wrap section">${fatalScreen()}</main>`;
+    return;
+  }
+  registerTesterPages();
+  S.ready = true;
+  render();
+}
+
+window.addEventListener('rerender', render);
+window.addEventListener('page-rendered', () => { runCharts(); });
+boot();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Diamond Pot PvP">
+<title>Diamond Pot PvP</title>
+<defs><linearGradient id="bg-diapot" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0e2f38"/><stop offset="1" stop-color="#081a1f"/></linearGradient></defs>
+<rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg-diapot)" stroke="#3d4a63" stroke-width="2"/>
+
+<g>
+<path d="M27 12h10v6l4 4v22a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6V22l4-4z" fill="#0f2a33" stroke="#3fa7b8" stroke-width="2"/>
+<path d="M25 30h14v14a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#3FD8EE"/>
+<path d="M27 30v-6M37 30v-6" stroke="#3FD8EE" stroke-width="2.4"/>
+<path d="M29 12h6v6h-6z" fill="#17505e" stroke="#3fa7b8" stroke-width="1.6"/>
+<path d="M32 34l3.2 4.4L32 43l-3.2-4.6z" fill="#eafcff"/>
+<circle cx="35" cy="40" r="1.2" fill="#d9f7fd"/>
+</g>
+</svg>

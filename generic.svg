@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gamemode">
+<title>Gamemode</title>
+<defs><linearGradient id="bg-generic" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#232c3d"/><stop offset="1" stop-color="#12161f"/></linearGradient></defs>
+<rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg-generic)" stroke="#3d4a63" stroke-width="2"/>
+
+<g>
+<path d="M14 24 32 14l18 10v18L32 52 14 42z" fill="#3a465c" stroke="#8b94a6" stroke-width="2"/>
+<path d="M14 24 32 34l18-10M32 34v18" fill="none" stroke="#8b94a6" stroke-width="1.6"/>
+</g>
+</svg>
